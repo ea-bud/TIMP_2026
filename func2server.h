@@ -1,9 +1,32 @@
-#ifndef FUNC2SERVER_H
-#define FUNC2SERVER_H
+#ifndef FUNCTIONS_H
+#define FUNCTIONS_H
 
-#include <QByteArray>
-#include<QString>
+#include <QString>
 
-QByteArray parsing(QString);
+/// \brief Функция для реализации парсинга запросов
+/// \details Фукнция для реализации парсинга запросов,
+///  которая считывает название фукции и ее параметры и возвращает
+/// результат выполнения заданной функции на заданных параметрах.
+///
+/// \authors	Указывает автора или авторов
+/// \version	Используется для указания версии
+/// \date	Предназначена для указания даты разработки
+/// \bug	Перечисление известных ошибок
+/// \warning	Предупреждение для использования
+/// \copyright	Используемая лицензия
+/// \example	Команда, добавляемая в комментарий для указания ссылки на исходник с примером (добавляется после команды)
+/// \todo	Команда, используется для описания тех изменений, которые необходимо будет сделать (TODO).
 
-#endif // FUNC2SERVER_H
+QString parsing(QByteArray inputString);
+
+QString auth(QString log, QString pass);/// \bug работает user 123 \todo Подключение к БД.
+
+/*!
+Регистрирует пользователя
+\param[in] log хеш логина
+\param[in] pass хеш пароля
+\return результат регистрации (ок или описание ошибки)
+*/
+QString reg(QString log, QString pass);
+
+#endif // FUNCTIONS_H

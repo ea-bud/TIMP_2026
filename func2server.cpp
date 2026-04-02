@@ -1,9 +1,29 @@
-#include "func2server.h"
+#include "functions.h"
+#include <QStringList>
 
-QByteArray parsing(QString input1)
+QString parsing(QByteArray inputString_arr)
 {
-    if(input1 == "hello\r\n")
-        return "nice to meet you";
+    /* inputString = "NameOfFunc&Arg1&arg2"
+        хотим возвращать NameOfFunc (Arg1 , arg2)  */
+    QString inputString_str = QString(inputString_arr);
+    QStringList inputString_list = inputString_str.split(QLatin1Char('&'));
+    QString NameOfFunc = inputString_list.front();
+    inputString_list.pop_front(); //delete NameOfFunc from list
+    if (NameOfFunc == "auth")
+        return auth(inputString_list.at(0),inputString_list.at(1));
+    if (NameOfFunc == "reg")
+        return reg(inputString_list.at(0),inputString_list.at(1));
+    return "error";
+}
+
+QString auth(QString log, QString pass)
+{
+    if(log == "user"&&pass == "123")
+        return "auth\n";
     else
-        return "qwert";
+        return "auth_false\n";
+}
+QString reg(QString log, QString pass)
+{
+    return "reg\n";
 }
